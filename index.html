@@ -1,0 +1,643 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Radar da OLX</title><style>:root{--fundo:#f3f5f9;--card:#fff;--tinta:#0d1b2e;--suave:#5b6b80;--azul:#07204a;--acento:#418efd;--verde:#12805c;--linha:#e3e8ef;--ruim:#c2410c;--alerta:#b45309}
+@media (prefers-color-scheme:dark){:root{--fundo:#0b1220;--card:#131c2e;--tinta:#e8eef7;--suave:#9aa9bd;--azul:#0f2d63;--acento:#6aa6ff;--verde:#38c793;--linha:#22304a;--ruim:#fb8a5a;--alerta:#f5b04a}}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--azul);color:#fff;padding:20px 16px}header h1{margin:0;font-size:22px}header p{margin:6px 0 0;opacity:.85;overflow-wrap:anywhere}
+.resumo{max-width:1100px;margin:0 auto;padding:16px 16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.resumo div{background:var(--card);border:1px solid var(--linha);border-radius:10px;padding:6px 10px;font-size:13px}.resumo b{display:block}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.foto{position:relative;aspect-ratio:4/3;background:#dfe5ee}.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.semfoto{display:grid;place-items:center;height:100%;color:var(--suave)}
+.desc{position:absolute;left:10px;top:10px;background:var(--verde);color:#fff;font-weight:700;padding:4px 10px;border-radius:999px}
+.novo{position:absolute;right:10px;top:10px;background:var(--acento);color:#fff;font-weight:700;padding:4px 10px;border-radius:999px}
+.corpo{padding:14px;display:flex;flex-direction:column;gap:10px}h2{margin:0;font-size:16px}.prod{font-size:12px;color:var(--acento);font-weight:700;text-transform:uppercase}
+.qtd{color:var(--suave);font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kv{background:var(--fundo);border-radius:10px;padding:8px}
+.kv span,.conta span{display:block;font-size:11px;color:var(--suave);text-transform:uppercase;letter-spacing:.03em}.kv b,.conta b{font-size:16px}.kv small,.conta small{display:block;color:var(--suave);font-size:12px}.cinza{color:var(--suave);font-size:13px!important}
+.conta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:2px solid var(--linha);border-radius:12px;padding:10px}
+.conta .pos b{color:var(--verde)}.conta .neg b{color:var(--ruim)}
+.bloco{border-radius:10px;padding:8px 10px;font-size:14px;background:var(--fundo);border-left:4px solid var(--linha)}.bloco .tit{font-weight:700}
+.bloco ul{margin:4px 0 0;padding-left:18px}.bloco li{margin:3px 0}.bloco small{display:block;color:var(--suave);font-size:12px}
+.bloco.ruim{border-left-color:var(--ruim)}.bloco.ruim .tit{color:var(--ruim)}.bloco.bom{border-left-color:var(--verde)}.bloco.bom .tit{color:var(--verde)}
+.bloco.alerta{border-left-color:var(--alerta)}.bloco.alerta .tit{color:var(--alerta)}
+.linha{font-size:14px}.linha.ok b{color:var(--verde)}.linha.aviso{color:var(--ruim);font-weight:600}
+.secao{grid-column:1/-1;margin:8px 0 -4px}.secao h2{font-size:18px}.secao p{margin:2px 0 0;color:var(--suave)}
+h3{margin:4px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--suave)}
+.lojas{display:flex;flex-direction:column;gap:6px}.loja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;text-decoration:none;color:inherit;border:1px solid var(--linha);border-radius:10px;padding:8px 10px}
+.loja span{font-weight:600}.loja small{grid-column:1;color:var(--suave)}.loja b{grid-row:1/3;grid-column:2;align-self:center;font-size:16px}
+.vazio{color:var(--suave);font-style:italic}details{color:var(--suave)}.texto{color:var(--tinta);font-size:14px}
+.botao{display:block;text-align:center;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;padding:10px;border-radius:10px}
+.rodape{font-size:12px;color:var(--suave);border-top:1px solid var(--linha);padding-top:8px}
+footer{max-width:1100px;margin:0 auto;padding:8px 16px 32px;color:var(--suave);font-size:13px}
+.nada{grid-column:1/-1;background:var(--card);border-radius:14px;padding:24px;text-align:center;color:var(--suave)}</style></head><body>
+<header><h1>Radar da OLX</h1><p>23 anúncio(s) 25% ou mais abaixo do preço do meio da OLX · Goiás ·
+celular, eletrônico, informática e ferramenta · atualizado 08/12 às 20:01</p></header>
+<section class="resumo"><div>iPhone 11<b>meio R$ 800,00</b>36 anúncios · 6 abaixo</div><div>iPhone 12<b>meio R$ 1.200,00</b>37 anúncios · 2 abaixo</div><div>iPhone 13<b>meio R$ 1.600,00</b>39 anúncios · 3 abaixo</div><div>iPhone 14<b>meio R$ 2.049,50</b>28 anúncios · 1 abaixo</div><div>iPhone 15<b>meio R$ 2.800,00</b>35 anúncios · 1 abaixo</div><div>Galaxy S23<b>meio R$ 1.550,00</b>25 anúncios · 2 abaixo</div><div>Galaxy S24<b>meio R$ 2.000,00</b>19 anúncios · 2 abaixo</div><div>PlayStation 5<b>meio R$ 4.215,00</b>56 anúncios · 1 abaixo</div><div>Xbox Series S<b>meio R$ 3.149,50</b>28 anúncios · 1 abaixo</div><div>Nintendo Switch<b>meio R$ 1.600,00</b>24 anúncios · 3 abaixo</div><div>MacBook Air M1<b>meio R$ 4.124,50</b>24 anúncios · 1 abaixo</div></section>
+<main><div class="secao"><h2>Bons negócios (9)</h2><p>Abaixo do mercado e sem defeito sério citado.</p></div>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/70/702639462407331.webp" alt="" loading="lazy"><span class="desc">38% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Nintendo Switch</div>
+  <h2>NINTENDO SWITCH</h2>
+  <div class="qtd">Usado - Bom</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.000,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.600,00</b><small>24 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.455,00<br>a R$ 1.799,75</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.600,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.000,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 600,00</b><small>antes de negociar</small></div></div>
+  
+  
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-nintendo-switch-32-gb" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Nintendo Switch 32GB</small><b>R$ 2.272,30</b></a><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-portatil-switch-32-gb-com-joy-con-nintendo-bundle-mario-kart-8-deluxe" target="_blank" rel="noopener"><span>Amazon</span><small>Nintendo Switch 32GB Bundle Mario Kart 8 Deluxe</small><b>R$ 2.750,00</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1540409139" target="_blank" rel="noopener"><span>Americanas</span><small>Console Nintendo Switch Bundle Super Mario Bros. Wonder Nint</small><b>R$ 2.230,99</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Leve a diversão para onde você quiser com o Nintendo Switch! Explore mundos incríveis, jogue com amigos e viva experiências inesquecíveis com este console versátil e inovador. Uma nova forma de jogar te espera!</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/games/consoles-de-video-game/nintendo-switch-1557373164" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Residencial Senador Paranhos · 30 de nov, 21:53 · Na OLX desde setembro de 2026</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/95/950667478786060.webp" alt="" loading="lazy"><span class="desc">32% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Galaxy S23</div>
+  <h2>Samsung Galaxy S23 5G 256gb</h2>
+  <div class="qtd">Usado - Bom · 256gb · bateria Perfeita (95% Até 100%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.050,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.550,00</b><small>25 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.399,50<br>a R$ 1.749,50</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.550,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.050,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 500,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s23-5g-128gb" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Samsung Galaxy S23 5G 128GB 8 GB</small><b>R$ 3.699,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s23-5g-256gb" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Celular Samsung Galaxy S23 5G 256GB 8 GB</small><b>R$ 2.699,10</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s23-5g-usado-sm-s911b-128gb-camera-tripla" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Samsung Galaxy S23 5G Usado SM-S911B 128GB 8 GB</small><b>R$ 1.863,27</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">? Armazenamento e RAM: 256 GB internos e 8 GB de RAM<br><br>? Tela: 6,1&quot; AMOLED 120 Hz (FHD+ com Gorilla Glass Victus 2)<br><br>? Processador: Snapdragon 8 Gen 2 for Galaxy<br><br>? Câmeras traseiras: Tripla de 50 MP (principal) + 12 MP (ultra-angular) + 10 MP (zoom óptico 3x)<br><br>? Câmera frontal: 12 MP (grava em até 4K)<br>? Bateria: 3.900 mAh (carregamento rápido e sem fio)<br><br>? 5G, NFC (pagamento por aproximação), leitor de digital na tela e resistência à água e poeira (IP68)<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/samsung-galaxy-s23-5g-256gb-1557546982" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Aeroporto Internacional Santa Genoveva · 1 de dez, 13:26</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/11/117613824816088.webp" alt="" loading="lazy"><span class="desc">29% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Galaxy S23</div>
+  <h2>Smartphone Samsung S23</h2>
+  <div class="qtd">Usado - Excelente · 8gb · bateria Perfeita (95% Até 100%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.100,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.550,00</b><small>25 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.399,50<br>a R$ 1.749,50</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.550,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.100,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 450,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> tem nota fiscal; com caixa ou acessórios; Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s23-5g-128gb" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Samsung Galaxy S23 5G 128GB 8 GB</small><b>R$ 3.699,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s23-5g-256gb" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Celular Samsung Galaxy S23 5G 256GB 8 GB</small><b>R$ 2.699,10</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s23-5g-usado-sm-s911b-128gb-camera-tripla" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Samsung Galaxy S23 5G Usado SM-S911B 128GB 8 GB</small><b>R$ 1.863,27</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Samsung Galaxy S23 pouquíssimo usado e com caixa e nota fiscal. <br>Película na parte traseira nunca usada ainda esta na caixa</p></details>
+  <a class="botao" href="https://go.olx.com.br/regiao-de-rio-verde-e-caldas-novas/celulares/smartphone-samsung-s23-1554498458" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Jandaia · 19 de nov, 21:00 · Na OLX desde junho de 2022</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/33/331686358873193.webp" alt="" loading="lazy"><span class="desc">29% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">PlayStation 5</div>
+  <h2>Playstation 5 1TB Slim Disk - Pacote Astro Bot E Gran Turismo 7 Branco</h2>
+  <div class="qtd">Usado - Bom</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 3.000,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 4.215,00</b><small>56 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 4.000,00<br>a R$ 4.500,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 4.215,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 3.000,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 1.215,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-playstation-5-sony" target="_blank" rel="noopener"><span>Amazon</span><small> PlayStation 5 825GB</small><b>R$ 5.999,90</b></a><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-playstation-5-825-gb-sony-bundle-ea-sports-fc-24-4k" target="_blank" rel="noopener"><span>Webcontinental</span><small>PlayStation 5 825GB Bundle EA Sports FC 24</small><b>R$ 4.760,00</b></a><a class="loja" href="https://www.buscape.com.br/console-de-video-game/playstation-5-slim-1tb-bundle-astro-bot-gran-turismo-7" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Playstation 5 Slim 1TB Bundle ASTRO BOT + Gran Turismo 7</small><b>R$ 5.099,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Prepare-se para uma experiência de jogo imersiva com o Playstation 5 Slim! Este console poderoso oferece gráficos de ponta e tempos de carregamento ultrarrápidos para que você possa mergulhar em seus mundos virtuais favoritos sem interrupções. O pacote inclui os jogos &quot;Astro Bot&quot; e &quot;Gran Turismo 7&quot;, garantindo horas de diversão e entretenimento.<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/games/consoles-de-video-game/playstation-5-1tb-slim-disk-pacote-astro-bot-e-gran-turismo-7-branco-1559518436" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Jardim América · Hoje, 17:12 · Na OLX desde janeiro de 2021</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/92/922627462639447.webp" alt="" loading="lazy"><span class="desc">28% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Galaxy S24</div>
+  <h2>S24 BOM PRA SAIR RAPIDO</h2>
+  <div class="qtd">Usado - Excelente · 256gb · bateria Perfeita (95% Até 100%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.450,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 2.000,00</b><small>19 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.750,00<br>a R$ 2.500,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 2.000,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.450,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 550,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> vendedor diz que está como novo; Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s24-128gb-5g" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Smartphone Samsung Galaxy S24 128GB 8GB RAM</small><b>R$ 8.895,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">S24 em perfeito estado.<br>Acompanha 2 cabos bom de uso.<br>1 original e outro Normal, ambos carregam o celular tranquilo.<br>Cabeça original.<br>1 ano de uso<br>Aceito troca em IOS com volta significativa. Estou vendendo pq estou apertado.<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/s24-bom-pra-sair-rapido-1557094314" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goianira, Vila Padre Pelágio · 29 de nov, 20:44 · Na OLX desde junho de 2023</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/47/477617825658657.webp" alt="" loading="lazy"><span class="desc">27% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Xbox Series S</div>
+  <h2>Xbox series s com 2 controles originais</h2>
+  <div class="qtd">Usado - Excelente</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 2.300,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 3.149,50</b><small>28 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 2.922,50<br>a R$ 3.499,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 3.149,50</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 2.300,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 849,50</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-xbox-series-s-microsoft" target="_blank" rel="noopener"><span>Amazon</span><small>Xbox Series S 512GB</small><b>R$ 3.329,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Descubra o poder e a velocidade do Xbox Series S. Mergulhe em jogos incríveis com gráficos de ponta e tempos de carregamento ultrarrápidos. Prepare-se para uma nova geração de entretenimento!</p></details>
+  <a class="botao" href="https://df.olx.com.br/distrito-federal-e-regiao/games/consoles-de-video-game/xbox-series-s-com-2-controles-originais-1554044879" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Valparaíso de Goiás, Setor de Chácaras Anhangüera C · 18 de nov, 10:39 · Na OLX desde julho de 2025</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/84/844682475349387.webp" alt="" loading="lazy"><span class="desc">25% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 11</div>
+  <h2>iPhone 11 64gb</h2>
+  <div class="qtd">Usado - Excelente · 64gb · bateria Perfeita (95% Até 100%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 600,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 800,00</b><small>36 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 650,00<br>a R$ 900,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 800,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 600,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 200,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> vendedor diz que está como novo; Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/lead?oid=1547163713" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) Branco (Seminovo)</small><b>R$ 1.433,55</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1581953830" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Usado: iPhone 11 Roxo 64GB Excelente - Trocafy - Apple, Appl</small><b>R$ 1.131,51</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1538106411" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) (PRODUCT) RED (Seminovo)</small><b>R$ 1.589,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">iPhone 11 com 64GB<br>Aparelho impecavel <br>Pouquisimos detalhes de uso <br>Ja tem película e capinha <br>Passo cartão com acréscimo <br>Entrego<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-11-64gb-1559242168" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Anápolis, Vila Jayara · Ontem, 19:13 · Na OLX desde junho de 2022</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/62/624686953704432.webp" alt="" loading="lazy"><span class="desc">25% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Galaxy S24</div>
+  <h2>Vendo S24 128Gb Novinho</h2>
+  <div class="qtd">Usado - Excelente · 128gb · bateria Perfeita (95% Até 100%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.500,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 2.000,00</b><small>19 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.750,00<br>a R$ 2.500,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 2.000,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.500,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 500,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-samsung-galaxy-s24-128gb-5g" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Smartphone Samsung Galaxy S24 128GB 8GB RAM</small><b>R$ 8.895,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Vendo S24 novinho 128gb <br>Acompanha só aparelho <br>Pra vender rápido <br><br>Wpp: 619... ver número<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://df.olx.com.br/distrito-federal-e-regiao/celulares/vendo-s24-128gb-novinho-1558532337" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Cidade Ocidental, Parque Nápolis A · 4 de dez, 15:46 · Na OLX desde março de 2024</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/42/423611478281037.webp" alt="" loading="lazy"><span class="desc">25% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Nintendo Switch</div>
+  <h2>Console Nintendo Switch 1 - 32GB Standard</h2>
+  <div class="qtd">Usado - Excelente</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.200,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.600,00</b><small>24 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.455,00<br>a R$ 1.799,75</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.600,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.200,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 400,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-nintendo-switch-32-gb" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Nintendo Switch 32GB</small><b>R$ 2.272,30</b></a><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-portatil-switch-32-gb-com-joy-con-nintendo-bundle-mario-kart-8-deluxe" target="_blank" rel="noopener"><span>Amazon</span><small>Nintendo Switch 32GB Bundle Mario Kart 8 Deluxe</small><b>R$ 2.750,00</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1540409139" target="_blank" rel="noopener"><span>Americanas</span><small>Console Nintendo Switch Bundle Super Mario Bros. Wonder Nint</small><b>R$ 2.230,99</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Descubra um novo mundo de jogos com o Nintendo Switch! Experimente a versatilidade de jogar no modo TV, portátil ou semiportátil. Com 32GB de armazenamento, você terá espaço para muitos jogos. Perfeito para diversão em qualquer lugar!</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/games/consoles-de-video-game/console-nintendo-switch-1-32gb-standard-1558292456" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Setor Sul · 3 de dez, 19:22 · Na OLX desde fevereiro de 2017</div>
+ </div>
+</article>
+<div class="secao"><h2>Com defeito (12)</h2><p>Só compensa se o conserto for barato: a sobra é antes do conserto.</p></div>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/83/832675220987965.webp" alt="" loading="lazy"><span class="desc">59% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">MacBook Air M1</div>
+  <h2>MacBook Air m1 8/256 - tela trincada</h2>
+  <div class="qtd">Com Defeito Ou Avarias · 256 Gb</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.700,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 4.124,50</b><small>24 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 3.892,50<br>a R$ 4.737,50</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 4.124,50</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.700,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 2.424,50</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>preço bom demais (menos da metade do mercado): muito golpe é assim</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>trincado (tela, vidro ou traseira)</b><small>"…macbook air m1 8/256 - tela trincada macbook air m1 com tela trincada mas com…"</small></li><li><b>fala em defeito</b><small>"…s: nao envio e nao faco por menos  defeito/avaria:  tela trincada no canto ver descrica…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><div class="vazio">Não achei o preço novo nas lojas.</div></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">MacBook Air m1 com tela trincada mas com imagem. <br>Alguns detalhes de uso. <br><br><br>Obs: Não envio e não faço por menos<br><br>Defeito/avaria:<br><br>Tela trincada no canto<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/informatica/notebooks/macbook-air-m1-8-256-tela-trincada-1554007993" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Alto da Glória · 18 de nov, 07:31 · Na OLX desde outubro de 2015</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/81/810648230212305.webp" alt="" loading="lazy"><span class="desc">44% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 13</div>
+  <h2>iPhone 13 -128gb</h2>
+  <div class="qtd">Com Defeito Ou Avarias · 128gb · bateria Ok (60% Até 79%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 900,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.600,00</b><small>39 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.550,00<br>a R$ 1.800,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.600,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 900,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 700,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>trincado (tela, vidro ou traseira)</b><small>"…do 100% so esta com avaria na tela trincada e na traseira trincada tbm ! mas sistema…"</small></li><li><b>fala em defeito</b><small>"…ando 100% acompanha caixa e capas  defeito/avaria:  tela trincada e traseira trincada c…"</small></li><li><b>bateria abaixo de 80%</b><small>"…Ok (60% Até 79%)…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> com caixa ou acessórios</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-128gb-ios" target="_blank" rel="noopener"><span>Amazon</span><small>iPhone 13 128GB 4GB</small><b>R$ 3.299,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-usado-128gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 13 128GB 4 GB Usado</small><b>R$ 2.200,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-vermelho-usado-256gb-camera-dupla" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Apple iPhone 13 Vermelho 256GB 4 GB Usado</small><b>R$ 2.522,47</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Vendo iPhone 13 com todas as funções funcionando 100% só está com avaria na tela trincada e na traseira trincada tbm !<br>Mas sistema funcionando 100%<br>Acompanha caixa e capas<br><br>Defeito/avaria:<br><br>Tela trincada e traseira trincada como nas fotos<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-13-128gb-1559551983" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Aparecida de Goiânia, Jardim das Esmeraldas · Hoje, 19:28</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/64/641616118965810.webp" alt="" loading="lazy"><span class="desc">38% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 11</div>
+  <h2>Vendo iPhone 11 poucos detalhes pra arrumar avenda</h2>
+  <div class="qtd">Usado - Excelente · 128gb · bateria Ok (60% Até 79%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 500,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 800,00</b><small>36 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 650,00<br>a R$ 900,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 800,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 500,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 300,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>bateria abaixo de 80%</b><small>"…Ok (60% Até 79%)…"</small></li></ul></div>
+  
+  
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/lead?oid=1547163713" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) Branco (Seminovo)</small><b>R$ 1.433,55</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1581953830" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Usado: iPhone 11 Roxo 64GB Excelente - Trocafy - Apple, Appl</small><b>R$ 1.131,51</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1538106411" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) (PRODUCT) RED (Seminovo)</small><b>R$ 1.589,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">iPhone 11 com poucos detalhes para arrumar. Design moderno e tela de alta qualidade, ideal para quem busca desempenho e estilo. Capture momentos incríveis com a câmera avançada e aproveite a fluidez do sistema.</p></details>
+  <a class="botao" href="https://df.olx.com.br/distrito-federal-e-regiao/celulares/vendo-iphone-11-poucos-detalhes-pra-arrumar-avenda-1559539970" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Novo Gama, Loteamento Lunabel 3B · Hoje, 18:33</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/54/547698597420173.webp" alt="" loading="lazy"><span class="desc">38% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 11</div>
+  <h2>iPhone 11</h2>
+  <div class="qtd">Com Defeito Ou Avarias</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 500,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 800,00</b><small>36 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 650,00<br>a R$ 900,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 800,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 500,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 300,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>trincado (tela, vidro ou traseira)</b><small>"…em arrumar.  nao funciona face id. trincou atras e a tela. mais funciona normalmente.…"</small></li><li><b>algo quebrado</b><small>"…98... ver numero  defeito/avaria:  quebrado ver descricao completa…"</small></li><li><b>fala em defeito</b><small>"…ato por isso.  6298... ver numero  defeito/avaria:  quebrado ver descricao completa…"</small></li><li><b>algo não funciona</b><small>"…, nao tenho interesse em arrumar.  nao funciona face id. trincou atras e a tela. mais funcio…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/lead?oid=1547163713" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) Branco (Seminovo)</small><b>R$ 1.433,55</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1581953830" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Usado: iPhone 11 Roxo 64GB Excelente - Trocafy - Apple, Appl</small><b>R$ 1.131,51</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1538106411" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) (PRODUCT) RED (Seminovo)</small><b>R$ 1.589,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">VENDENDO BARATO. <br>iPhone 11, 64GB <br>De uso meu. Vendendo do jeito que está na foto. Comprei outro, não tenho interesse em arrumar. <br>Não funciona Face ID. trincou atrás e a tela. Mais funciona normalmente. Troquei a bateria tem 2 meses. Vendendo barato por isso. <br>6298... ver número<br><br>Defeito/avaria:<br><br>Quebrado<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-11-1559411310" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Setor dos Funcionários · Hoje, 11:32</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/72/725622357142390.webp" alt="" loading="lazy"><span class="desc">38% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 11</div>
+  <h2>iPhone 11 para venda (disponível para negociação a partir de 480,00)</h2>
+  <div class="qtd">Com Defeito Ou Avarias · 64gb · bateria Ok (60% Até 79%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 500,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 800,00</b><small>36 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 650,00<br>a R$ 900,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 800,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 500,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 300,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>fala em defeito</b><small>"…do original. acompanha case preta. defeito/avaria:  vidro frontal rachado. ver descrica…"</small></li><li><b>bateria abaixo de 80%</b><small>"…Ok (60% Até 79%)…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> vendedor diz que está como novo; Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/lead?oid=1547163713" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) Branco (Seminovo)</small><b>R$ 1.433,55</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1581953830" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Usado: iPhone 11 Roxo 64GB Excelente - Trocafy - Apple, Appl</small><b>R$ 1.131,51</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1538106411" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) (PRODUCT) RED (Seminovo)</small><b>R$ 1.589,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">iPhone 11 em excelente estado, pronto para ser seu! Capture momentos incríveis e desfrute de um desempenho poderoso. Uma oportunidade única para ter a qualidade Apple no seu dia a dia.<br>Face id funcionando perfeitamente, microfone impecável e tudo original.<br>Acompanha case preta.<br>Defeito/avaria:<br><br>Vidro frontal rachado.<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://df.olx.com.br/distrito-federal-e-regiao/celulares/iphone-11-para-venda-disponivel-para-negociacao-a-partir-de-480-00-1559259894" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Valparaíso de Goiás, Cruzeiro do Sul · Ontem, 19:55</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/30/308690595319449.webp" alt="" loading="lazy"><span class="desc">34% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">Nintendo Switch</div>
+  <h2>Nintendo switch V2 usado com defeito na tela, 128gb de armazenamento</h2>
+  <div class="qtd">Com Defeito Ou Avarias</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.050,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.600,00</b><small>24 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.455,00<br>a R$ 1.799,75</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.600,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.050,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 550,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>trincado (tela, vidro ou traseira)</b><small>"…ole para juntas os joysticks. tela trincada e defeito de quando liga da tela preta  d…"</small></li><li><b>fala em defeito</b><small>"…nintendo switch v2 usado com defeito na tela, 128gb de armazenamento nintendo swi…"</small></li><li><b>algo não funciona</b><small>"…e quando liga a tela fica preta e nao funciona ver descricao completa…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-nintendo-switch-32-gb" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Nintendo Switch 32GB</small><b>R$ 2.272,30</b></a><a class="loja" href="https://www.buscape.com.br/console-de-video-game/console-portatil-switch-32-gb-com-joy-con-nintendo-bundle-mario-kart-8-deluxe" target="_blank" rel="noopener"><span>Amazon</span><small>Nintendo Switch 32GB Bundle Mario Kart 8 Deluxe</small><b>R$ 2.750,00</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1540409139" target="_blank" rel="noopener"><span>Americanas</span><small>Console Nintendo Switch Bundle Super Mario Bros. Wonder Nint</small><b>R$ 2.230,99</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Nintendo Switch V2 com 128GB de armazenamento, vem com dock, carregador, bolsa para guardá-lo e um controle para juntas os joysticks. Tela trincada e defeito de quando liga da tela preta<br><br>Defeito/avaria:<br><br>Tela trincada, e quando liga a tela fica preta e nao funciona<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/games/consoles-de-video-game/nintendo-switch-v2-usado-com-defeito-na-tela-128gb-de-armazenamento-1559262262" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Aparecida de Goiânia, Retiro do Bosque · Ontem, 20:05</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/31/315644476177152.webp" alt="" loading="lazy"><span class="desc">33% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 12</div>
+  <h2>iPhone 12</h2>
+  <div class="qtd">Usado - Excelente · 128gb · bateria Ok (60% Até 79%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 800,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.200,00</b><small>37 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.000,00<br>a R$ 1.300,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.200,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 800,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 400,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>fala em defeito</b><small>"…? face id nao funciona ? tela com defeito ver descricao completa…"</small></li><li><b>algo não funciona</b><small>"…? saude da bateria: 73% ? face id nao funciona ? tela com defeito ver descricao completa…"</small></li><li><b>Face ID não funciona</b><small>"…riginais ? saude da bateria: 73% ? face id nao funciona ? tela com defeito ver descricao co…"</small></li><li><b>bateria abaixo de 80%</b><small>"…Ok (60% Até 79%)…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-12-vermelho-usado-64gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 12 Vermelho 64GB Usado</small><b>R$ 1.587,60</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-12-usado-64gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 12 64GB 4 GB Usado</small><b>R$ 1.587,60</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1532097127" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 12 (128 GB) - Preto (Seminovo)</small><b>R$ 2.421,99</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">? Aparelho liga e funciona<br>? Peças 100% originais<br>? Saúde da bateria: 73%<br>? Face ID não funciona<br>? Tela com defeito<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-12-1559139880" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Vila Alpes · Ontem, 12:43</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/73/738662352523431.webp" alt="" loading="lazy"><span class="desc">31% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 11</div>
+  <h2>IPhone 11</h2>
+  <div class="qtd">Usado - Excelente · 64gb · bateria Ok (60% Até 79%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 550,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 800,00</b><small>36 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 650,00<br>a R$ 900,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 800,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 550,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 250,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>peça trocada ou já foi aberto</b><small>"…derno e funcionalidades incriveis. tela trocada face id of bat original camara ok funcionand…"</small></li><li><b>bateria abaixo de 80%</b><small>"…Ok (60% Até 79%)…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> vendedor diz que está como novo; Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/lead?oid=1547163713" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) Branco (Seminovo)</small><b>R$ 1.433,55</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1581953830" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Usado: iPhone 11 Roxo 64GB Excelente - Trocafy - Apple, Appl</small><b>R$ 1.131,51</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1538106411" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) (PRODUCT) RED (Seminovo)</small><b>R$ 1.589,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">iPhone 11 em perfeito estado, pronto para uso. Design moderno e funcionalidades incríveis.<br>Tela trocada Face ID of bat original câmara ok funcionando ok blz</p></details>
+  <a class="botao" href="https://df.olx.com.br/distrito-federal-e-regiao/celulares/iphone-11-1559513121" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Águas Lindas de Goiás, Parque da Barragem Setor 05 · Hoje, 16:52 · Na OLX desde junho de 2026</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/29/290640232177750.webp" alt="" loading="lazy"><span class="desc">31% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 11</div>
+  <h2>iPhone 11.</h2>
+  <div class="qtd">Usado - Bom · 64gb · bateria Ok (60% Até 79%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 550,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 800,00</b><small>36 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 650,00<br>a R$ 900,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 800,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 550,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 250,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>trincado (tela, vidro ou traseira)</b><small>"…normal no 0,5x. so pelicula que ta trincada. fora isso, funciona perfeitamente. acomp…"</small></li><li><b>Face ID não funciona</b><small>"…iphone 11. iphone 11, sem face id e com camera tremendo, funciona normal no 0,…"</small></li><li><b>bateria abaixo de 80%</b><small>"…Ok (60% Até 79%)…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/lead?oid=1547163713" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) Branco (Seminovo)</small><b>R$ 1.433,55</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1581953830" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Usado: iPhone 11 Roxo 64GB Excelente - Trocafy - Apple, Appl</small><b>R$ 1.131,51</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1538106411" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 11 (128 GB) (PRODUCT) RED (Seminovo)</small><b>R$ 1.589,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">iPhone 11, sem Face ID e com câmera tremendo, funciona normal no 0,5x. Só película que tá trincada. Fora isso, funciona perfeitamente. Acompanha capinha, e carregador.</p></details>
+  <a class="botao" href="https://df.olx.com.br/distrito-federal-e-regiao/celulares/iphone-11-1559214678" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Valparaíso de Goiás, Jardim Céu Azul · Ontem, 17:07 · Na OLX desde agosto de 2017</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/60/605648593238295.webp" alt="" loading="lazy"><span class="desc">30% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 15</div>
+  <h2>iPhone 15 zero R$1.950</h2>
+  <div class="qtd">Usado - Excelente</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.950,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 2.800,00</b><small>35 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 2.600,00<br>a R$ 3.550,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 2.800,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.950,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 850,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>Face ID não funciona</b><small>"…ro r$1.950 iphone 15 128 gb apenas face id off faco ele r$1.950 zap 629... ver numero  pego…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-15-128gb-camera-dupla" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>iPhone 15 128GB 6GB</small><b>R$ 3.788,10</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-15-iphone-256gb-camera-dupla" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Celular Apple iPhone 15 256GB 6 GB</small><b>R$ 4.599,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/celular-apple-iphone-15-128gb-6gb-usado" target="_blank" rel="noopener"><span>Magazine Luiza</span><small>Celular Apple iPhone 15 128GB 6GB Usado</small><b>R$ 2.916,31</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">iPhone 15<br>128 GB<br>Apenas Face ID off<br>Faço ele R$1.950<br>Zap 629... ver número<br><br>Pego troca<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-15-zero-r-1-950-1559456232" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Setor Gentil Meireles · Hoje, 14:21 · Na OLX desde março de 2026</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/23/237614355335512.webp" alt="" loading="lazy"><span class="desc">28% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 13</div>
+  <h2>iPhone 13 (PRA IR LOGO)</h2>
+  <div class="qtd">Com Defeito Ou Avarias · 128gb · bateria Boa (80% Até 94%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 1.150,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.600,00</b><small>39 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.550,00<br>a R$ 1.800,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.600,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 1.150,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 450,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li><li>conta sem verificação de identidade</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>trincado (tela, vidro ou traseira)</b><small>"…tarefa.  defeito/avaria:  traseira trincada e bateria trocada. fora isso, tudo funcio…"</small></li><li><b>fala em defeito</b><small>"…roveite a fluidez em cada tarefa.  defeito/avaria:  traseira trincada e bateria trocada…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber)</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-128gb-ios" target="_blank" rel="noopener"><span>Amazon</span><small>iPhone 13 128GB 4GB</small><b>R$ 3.299,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-usado-128gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 13 128GB 4 GB Usado</small><b>R$ 2.200,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-vermelho-usado-256gb-camera-dupla" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Apple iPhone 13 Vermelho 256GB 4 GB Usado</small><b>R$ 2.522,47</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Apresentando o iPhone 13, um dispositivo que redefine a experiência móvel. Com design elegante e desempenho poderoso, ele é perfeito para quem busca tecnologia de ponta. Capture momentos incríveis com a câmera avançada e aproveite a fluidez em cada tarefa.<br><br>Defeito/avaria:<br><br>Traseira trincada e bateria trocada.<br>Fora isso, tudo funciona.<br><br>Barato pois comprei outro.<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://df.olx.com.br/distrito-federal-e-regiao/celulares/iphone-13-pra-ir-logo-1559059750" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Valparaíso de Goiás, Chácaras Anhangüera · Ontem, 01:46 · Na OLX desde agosto de 2024</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/46/460666952492834.webp" alt="" loading="lazy"><span class="desc">25% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 12</div>
+  <h2>Iphone 12, 128gb</h2>
+  <div class="qtd">Usado - Bom · 128gb · bateria Ok (60% Até 79%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 900,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.200,00</b><small>37 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.000,00<br>a R$ 1.300,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.200,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 900,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 300,00</b><small>antes do conserto</small></div></div>
+  <div class="linha aviso">A conta usa o preço de um aparelho BOM. Com esse defeito, só compensa se o conserto custar bem menos que a sobra.</div>
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>Face ID não funciona</b><small>"…iphone 12, 128gb iphone 12, 128gb face id off bateria 79% tela trocada ver descricao compl…"</small></li><li><b>peça trocada ou já foi aberto</b><small>"…12, 128gb face id off bateria 79% tela trocada ver descricao completa…"</small></li><li><b>bateria abaixo de 80%</b><small>"…Ok (60% Até 79%)…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-12-vermelho-usado-64gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 12 Vermelho 64GB Usado</small><b>R$ 1.587,60</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-12-usado-64gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 12 64GB 4 GB Usado</small><b>R$ 1.587,60</b></a><a class="loja" href="https://www.buscape.com.br/lead?oid=1532097127" target="_blank" rel="noopener"><span>Amazon</span><small>Apple iPhone 12 (128 GB) - Preto (Seminovo)</small><b>R$ 2.421,99</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Iphone 12, 128gb<br>Face id off<br>bateria 79%<br>Tela trocada<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-12-128gb-1559476343" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Anápolis, Santo André · Hoje, 15:10 · Na OLX desde fevereiro de 2020</div>
+ </div>
+</article>
+<div class="secao"><h2>Cara de golpe (2)</h2><p>Preço bom demais e vendedor sem histórico. Só olhe com muito cuidado.</p></div>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/70/703686355705620.webp" alt="" loading="lazy"><span class="desc">70% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 13</div>
+  <h2>iPhone 13 128 gb red igual tá na foto</h2>
+  <div class="qtd">Novo · 128gb · bateria Boa (80% Até 94%)</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 480,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 1.600,00</b><small>39 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.550,00<br>a R$ 1.800,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 1.600,00</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 480,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 1.120,00</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>preço bom demais (menos da metade do mercado): muito golpe é assim</li><li>conta nova na OLX (novembro de 2026)</li><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco bom"><div class="tit">Nenhum defeito citado no anúncio</div><small>Isso é o que o vendedor escreveu: confira pessoalmente.</small></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-128gb-ios" target="_blank" rel="noopener"><span>Amazon</span><small>iPhone 13 128GB 4GB</small><b>R$ 3.299,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-usado-128gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 13 128GB 4 GB Usado</small><b>R$ 2.200,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-13-vermelho-usado-256gb-camera-dupla" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Apple iPhone 13 Vermelho 256GB 4 GB Usado</small><b>R$ 2.522,47</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">iPhone 13 128 GB igual tá na primeira foto <br>Era no meu nome esqueci a conta <br>Novo nunca aberto todo original <br>Funcionando tudo perfeitamente<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/iphone-13-128-gb-red-igual-ta-na-foto-1557692575" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Goiânia, Setor Faiçalville · Ontem, 08:00 · Na OLX desde novembro de 2026</div>
+ </div>
+</article>
+<article class="card">
+ <div class="foto"><img src="https://img.olx.com.br/images/34/349672236602471.webp" alt="" loading="lazy"><span class="desc">59% abaixo</span><span class="novo">NOVO</span></div>
+ <div class="corpo">
+  <div class="prod">iPhone 14</div>
+  <h2>Vendo ou analiso troca iPhone 14</h2>
+  <div class="qtd">Com Defeito Ou Avarias · 128gb</div>
+  <div class="nums">
+   <div class="kv"><span>Pedindo</span><b>R$ 850,00</b></div>
+   <div class="kv"><span>Meio da OLX</span><b>R$ 2.049,50</b><small>28 anúncios</small></div>
+   <div class="kv"><span>Faixa comum</span><b class="cinza">R$ 1.862,50<br>a R$ 2.200,00</b></div>
+  </div>
+  <div class="conta"><div><span>Revenderia por</span><b>R$ 2.049,50</b><small>preço do meio da OLX</small></div>
+   <div><span>Custo</span><b>R$ 850,00</b><small>o que ele pede</small></div>
+   <div class="pos"><span>Sobra</span><b>R$ 1.199,50</b><small>antes de negociar</small></div></div>
+  
+  <div class='bloco alerta'><div class='tit'>Atenção</div><ul><li>preço bom demais (menos da metade do mercado): muito golpe é assim</li><li>vendedor sem avaliações</li></ul></div>
+  <div class="bloco ruim"><div class="tit">Defeitos que o anúncio cita</div><ul><li><b>fala em defeito</b><small>"…ho, passo a senha inicial da tela  defeito/avaria:  vendo esse iphone 14 ele deu esse p…"</small></li><li><b>risco de bloqueio de conta (iCloud/Google)</b><small>"…d arrumar pq ganhei outro    tenho icloud so q esta em uso em outro aparelho, passo a…"</small></li></ul></div>
+  
+  <div class="linha ok"><b>A favor:</b> Garantia da OLX (o dinheiro fica retido até o senhor receber); conta verificada</div>
+  <h3>Nas lojas (novo ou seminovo)</h3>
+  <div class="lojas"><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-14-128gb-camera-dupla" target="_blank" rel="noopener"><span>Amazon</span><small>iPhone 14 128GB 6GB</small><b>R$ 5.199,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-14-usado-128gb-camera-dupla" target="_blank" rel="noopener"><span>Want Import</span><small>Celular Apple iPhone 14 128GB 6 GB Usado</small><b>R$ 2.400,00</b></a><a class="loja" href="https://www.buscape.com.br/celular/smartphone-apple-iphone-14-512gb-camera-dupla" target="_blank" rel="noopener"><span>Amazon</span><small>Celular Apple iPhone 14 512GB 6 GB</small><b>R$ 7.499,00</b></a></div>
+  <details><summary>O que o vendedor escreveu</summary><p class="texto">Vendo ou analiso troca iPhone 14 ele deu esse problema na tela só fica assim, o rapaz comprou pra arrumar R$650,00 e eu <br>n tenho interesse d arrumar pq ganhei outro <br> <br>Tenho iCloud só q está em uso em outro aparelho, passo a senha inicial da tela<br><br>Defeito/avaria:<br><br>Vendo esse iPhone 14 ele deu esse problema na tela só fica assim, o rapaz comprou pra arrumar R$650,00 e eu n tenho interesse d arrumar pq ganhei outro <br><br>Tenho o iCloud só q já está em uso no novo aparelho, passo a senha da tela inicial<br>Ver descrição completa</p></details>
+  <a class="botao" href="https://go.olx.com.br/grande-goiania-e-anapolis/celulares/vendo-ou-analiso-troca-iphone-14-1559501876" target="_blank" rel="noopener">Abrir o anúncio na OLX</a>
+  <div class="rodape">Aparecida de Goiânia, Residencial Solar Central Park · Hoje, 16:07 · Na OLX desde maio de 2023</div>
+ </div>
+</article></main>
+<footer><b>Como ler:</b> "meio da OLX" é o preço do meio dos anúncios do MESMO modelo em Goiás (sem acessório, peça
+nem outra versão), ou seja, o que o mercado está pedindo. Os defeitos são os que o vendedor escreveu; o robô lê a
+descrição, mas não vê o aparelho. Antes de pagar: ver funcionando, conferir IMEI/número de série, conta (iCloud/Google)
+desligada e, de preferência, comprar pelo botão da OLX com Garantia. Comprar é decisão do presidente.</footer>
+</body></html>
